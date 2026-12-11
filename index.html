@@ -1,0 +1,572 @@
+
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT JAROSŁAWIEC | Oficjalna strona</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #168cff;
+    --cyan: #00d5ff;
+    --dark: #050b18;
+    --panel: #0c1930;
+    --text: #f4f8ff;
+    --muted: #9aacc8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 20%, #073c7855, transparent 35%),
+        radial-gradient(circle at 85% 60%, #006b9e33, transparent 35%),
+        linear-gradient(135deg, #050b18, #08152b, #030813);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    pointer-events: none;
+    background-image: radial-gradient(#8acaff 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: #050b18c9;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #168cff30;
+}
+
+.brand {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--cyan);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: #d7e8ff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 130px 20px 80px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: appear 1.2s ease;
+}
+
+.logo {
+    width: 175px;
+    height: 175px;
+    object-fit: contain;
+    border-radius: 35px;
+    filter: drop-shadow(0 0 25px #168cff88);
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 30px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #168cff66;
+    background: #168cff18;
+    border-radius: 50px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 7vw, 72px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 35px #00bfff66;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(135deg, #0879ff, #00cfff);
+    color: white;
+    box-shadow: 0 0 25px #008cff55;
+}
+
+.secondary {
+    border: 1px solid #168cff77;
+    color: white;
+    background: #168cff12;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #008cff88;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title small {
+    color: var(--cyan);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(26px, 4vw, 40px);
+    margin-top: 14px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.about {
+    background: #081426aa;
+    border-top: 1px solid #168cff20;
+    border-bottom: 1px solid #168cff20;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 15px;
+}
+
+.about-content strong {
+    color: white;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    padding: 32px;
+    background: linear-gradient(145deg, #10213c, #091326);
+    border: 1px solid #168cff30;
+    border-radius: 18px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 45px #007bff20;
+}
+
+.card .number {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 13px;
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.news-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #168cff55;
+    background: linear-gradient(120deg, #10294a, #091528);
+    text-align: center;
+}
+
+.news-box h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.news-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.socials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.social {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 30px 20px;
+    border-radius: 16px;
+    background: #0c1c34;
+    border: 1px solid #168cff35;
+    transition: .3s;
+}
+
+.social:hover {
+    transform: scale(1.04);
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px #168cff25;
+}
+
+.social h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.social p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.join {
+    text-align: center;
+    background: radial-gradient(ellipse at center, #07518b55, transparent 70%);
+}
+
+.join h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 5vw, 45px);
+    margin-bottom: 20px;
+}
+
+.join p {
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #7389a8;
+    border-top: 1px solid #168cff25;
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .logo {
+        width: 140px;
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">PROJECT <span>JAROSŁAWIEC</span></div>
+
+    <ul>
+        <li><a href="#home">START</a></li>
+        <li><a href="#about">O NAS</a></li>
+        <li><a href="#features">PROJEKT</a></li>
+        <li><a href="#news">AKTUALNOŚCI</a></li>
+        <li><a href="#social">SOCIAL MEDIA</a></li>
+    </ul>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-content">
+
+        <img class="logo"
+        src="https://cdn.phototourl.com/member/2026-10-11-695604e2-a92a-4472-b175-4fb2af0de7af.png"
+        alt="Logo Project Jarosławiec">
+
+        <div class="tag">OFICJALNA STRONA PROJEKTU</div>
+
+        <h1>PROJECT <span>JAROSŁAWIEC</span></h1>
+
+        <p>
+            Witaj na oficjalnej stronie Project Jarosławiec.
+            Poznaj nasz projekt, sprawdź najważniejsze informacje
+            i dołącz do naszej społeczności. Razem tworzymy miejsce,
+            w którym liczy się dobra zabawa, rozwój i wspólna aktywność.
+        </p>
+
+        <div class="buttons">
+            <a class="btn primary" href="https://discord.gg/JyK7ttmcS" target="_blank">
+                DOŁĄCZ NA DISCORD
+            </a>
+
+            <a class="btn secondary" href="#about">
+                POZNAJ PROJEKT
+            </a>
+        </div>
+    </div>
+</header>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <small>POZNAJ NAS LEPIEJ</small>
+        <h2>O PROJECT JAROSŁAWIEC</h2>
+        <p>Kim jesteśmy i co tworzymy?</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <strong>Project Jarosławiec</strong> to projekt społecznościowy,
+            którego celem jest stworzenie wyjątkowego miejsca dla osób
+            zainteresowanych wspólną rozgrywką i aktywnością.
+            Stawiamy na rozwój, dobrą atmosferę oraz zaangażowanie
+            naszej społeczności.
+            <br><br>
+            Chcemy stale ulepszać projekt, wprowadzać nowe pomysły,
+            organizować wydarzenia i rozwijać nasze możliwości.
+            Każda osoba może stać się częścią naszej społeczności
+            i mieć swój wkład w dalszy rozwój projektu.
+            <br><br>
+            Dziękujemy wszystkim osobom, które wspierają Project
+            Jarosławiec i pomagają nam budować go każdego dnia.
+        </p>
+    </div>
+</section>
+
+<section id="features">
+    <div class="section-title">
+        <small>NASZE MOŻLIWOŚCI</small>
+        <h2>CO NAS WYRÓŻNIA?</h2>
+        <p>Projekt tworzony z myślą o społeczności</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="number">01</div>
+            <h3>Społeczność</h3>
+            <p>Miejsce do poznawania nowych osób, wspólnej zabawy i budowania relacji.</p>
+        </div>
+
+        <div class="card">
+            <div class="number">02</div>
+            <h3>Wydarzenia</h3>
+            <p>Różne inicjatywy i wydarzenia, które urozmaicają życie projektu.</p>
+        </div>
+
+        <div class="card">
+            <div class="number">03</div>
+            <h3>Rozwój</h3>
+            <p>Stale pracujemy nad nowymi pomysłami i ulepszaniem naszego projektu.</p>
+        </div>
+
+        <div class="card">
+            <div class="number">04</div>
+            <h3>Administracja</h3>
+            <p>Dbamy o organizację projektu, komunikację i dobrą atmosferę.</p>
+        </div>
+    </div>
+</section>
+
+<section id="news" class="about">
+    <div class="section-title">
+        <small>CO NOWEGO?</small>
+        <h2>AKTUALNOŚCI</h2>
+        <p>Najważniejsze informacje dotyczące projektu</p>
+    </div>
+
+    <div class="news-box">
+        <h3>Śledź rozwój Project Jarosławiec</h3>
+        <p>
+            Najnowsze informacje, ogłoszenia, wydarzenia i zapowiedzi
+            znajdziesz na naszym oficjalnym serwerze Discord.
+            Dołącz do społeczności, aby niczego nie przegapić.
+        </p>
+
+        <div class="buttons">
+            <a class="btn primary" href="https://discord.gg/JyK7ttmcS" target="_blank">
+                SPRAWDŹ DISCORD
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="social">
+    <div class="section-title">
+        <small>JESTEŚMY W SIECI</small>
+        <h2>NASZE SOCIAL MEDIA</h2>
+        <p>Znajdź nas również na innych platformach</p>
+    </div>
+
+    <div class="socials">
+        <a class="social" href="https://discord.gg/JyK7ttmcS" target="_blank">
+            <h3>DISCORD</h3>
+            <p>Dołącz do naszej społeczności</p>
+        </a>
+
+        <a class="social" href="https://youtube.com/@project_jaroslawiec_v2.15.3?si=OK26PCHNxoYmr_Pe" target="_blank">
+            <h3>YOUTUBE</h3>
+            <p>Oglądaj nasze materiały</p>
+        </a>
+
+        <a class="social" href="https://www.tiktok.com/@projectjaroslawiec_pl?is_from_webapp=1&sender_device=pc" target="_blank">
+            <h3>TIKTOK</h3>
+            <p>Obserwuj nas i poznaj projekt</p>
+        </a>
+    </div>
+</section>
+
+<section class="join">
+    <h2>DOŁĄCZ DO NAS!</h2>
+    <p>
+        Nie czekaj. Zostań częścią Project Jarosławiec
+        i poznaj naszą społeczność.
+    </p>
+
+    <a class="btn primary" href="https://discord.gg/JyK7ttmcS" target="_blank">
+        DOŁĄCZ TERAZ
+    </a>
+</section>
+
+<footer>
+    © 2026 <span>PROJECT JAROSŁAWIEC</span> | Oficjalna strona projektu
+</footer>
+
+</body>
+</html>
+
+
+
+
+
